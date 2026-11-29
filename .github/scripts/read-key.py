@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Turns a private-key secret into an armoured private key for gpg.
+"""Imports a private-key secret into gpg (the GnuPG home in $GNUPGHOME).
 
     read-key.py <environment variable> [what to paste, for the errors]
 
 Reads the secret from the environment variable named by the first argument and
-prints the key on stdout. Pastes into GitHub's secret box get mangled in a few
+hands the key to gpg --import on its standard input: it is never printed or
+written to a file, so no log or leftover file can hold it. Pastes into GitHub's secret box get mangled in a few
 usual ways, and this undoes them: the line breaks turned into spaces or lost,
 Windows line endings, quotes around it, or the whole file base64-encoded.
 
@@ -15,6 +16,7 @@ import base64
 import binascii
 import os
 import re
+import subprocess
 import sys
 
 BEGIN = "-----BEGIN PGP PRIVATE KEY BLOCK-----"
@@ -100,7 +102,10 @@ def main():
              f"{SOURCE}.")
     if secret.count(BEGIN) > 1:
         fail(f"{NAME} holds more than one key: paste only {SOURCE}.")
-    sys.stdout.write(rewrap(secret))
+    imported = subprocess.run(["gpg", "--batch", "--quiet", "--import"], input=rewrap(secret).encode(),
+                              stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, check=False)
+    if imported.returncode != 0:
+        fail(f"gpg could not read {NAME}: paste the whole of {SOURCE} again.")
 
 
 main()
