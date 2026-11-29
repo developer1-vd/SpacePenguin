@@ -544,23 +544,18 @@ jobs:
         run: |
           sudo apt-get install -y -q --no-install-recommends flatpak ostree >/dev/null
           export GNUPGHOME="$(mktemp -d)"
-          # The secret is the whole private key file, from "-----BEGIN PGP PRIVATE KEY
-          # BLOCK-----" to its END line. Say what is wrong with it, never what is in it.
-          secret="${FLATPAK_GPG_PRIVATE_KEY}"
-          if ! grep -q -- '-----BEGIN PGP PRIVATE KEY BLOCK-----' <<<"${secret}"; then
-            if grep -q -- '-----BEGIN PGP PUBLIC KEY BLOCK-----' <<<"${secret}"; then
-              echo "::error::FLATPAK_GPG_PRIVATE_KEY holds the public key; it needs the private key (FLATPAK_GPG_PRIVATE_KEY.txt)."
-            elif grep -qi 'revocation' <<<"${secret}"; then
-              echo "::error::FLATPAK_GPG_PRIVATE_KEY holds the revocation certificate; it needs the private key (FLATPAK_GPG_PRIVATE_KEY.txt)."
-            elif decoded="$(base64 -d <<<"${secret}" 2>/dev/null)" && grep -q -- '-----BEGIN PGP PRIVATE KEY BLOCK-----' <<<"${decoded}"; then
-              secret="${decoded}" # saved base64-encoded; that works too
-            else
-              echo "::error::FLATPAK_GPG_PRIVATE_KEY is not a private key: paste the whole of FLATPAK_GPG_PRIVATE_KEY.txt, BEGIN and END lines included."
-            fi
-          fi
-          printf '%s\n' "${secret}" | gpg --batch --import
+          # The secret is the whole private key file. read-key.py undoes what pastes do to
+          # it (lost line breaks, long dashes, base64) and says what is wrong with it,
+          # never what is in it.
+          python3 .github/scripts/read-key.py FLATPAK_GPG_PRIVATE_KEY >"${GNUPGHOME}/key.asc"
+          gpg --batch --import "${GNUPGHOME}/key.asc" ||
+              { echo "::error::gpg could not read FLATPAK_GPG_PRIVATE_KEY: paste the whole of FLATPAK_GPG_PRIVATE_KEY.txt again."; exit 1; }
+          rm -f "${GNUPGHOME}/key.asc"
           key=$(gpg --list-secret-keys --with-colons | awk -F: '/^fpr/ {print $10; exit}')
-          [[ -n "${key}" ]] || { echo "::error::No signing key could be read from FLATPAK_GPG_PRIVATE_KEY."; exit 1; }
+          # The key Flatpak users already trust; signing with any other breaks their updates.
+          published=$(gpg --with-colons --import-options show-only --import packaging/flatpak/spacepenguin-repo-public.asc | awk -F: '/^fpr/ {print $10; exit}')
+          [[ "${key}" == "${published}" ]] ||
+              { echo "::error::FLATPAK_GPG_PRIVATE_KEY is the key ${key}, not the Flatpak repository's ${published} (is it REPO_GPG_PRIVATE_KEY?): paste FLATPAK_GPG_PRIVATE_KEY.txt."; exit 1; }
           bash packaging/flatpak/make-repo.sh flatpak "${key}" bundles/*.flatpak
           tar czf flatpak-repo.tar.gz flatpak
           gh release upload "${TAG}" flatpak-repo.tar.gz --clobber
