@@ -312,7 +312,8 @@ void TestClassroom::outsidersAreRefused()
     const QByteArray answerBody = answer.mid(answer.indexOf("\r\n\r\n") + 4);
     QVERIFY(answer.contains("X-SP-Mac: " + Classroom::sign(key, "answer\n" + QByteArray(32, 'd') + "\n200\n" + answerBody)));
     // Its answer is encrypted too, and opens to the class's JSON.
-    QVERIFY(!answerBody.startsWith('{'));
+    // (Not "doesn't start with '{'": a keystream's first byte is 0 one time in 256.)
+    QVERIFY(!QJsonDocument::fromJson(answerBody).isObject());
     QVERIFY(QJsonDocument::fromJson(Classroom::seal(key, QByteArray(32, 'd'), "answer", answerBody)).isObject());
     QVERIFY(exchange(port, good).startsWith("HTTP/1.1 403")); // the same request again
     QVERIFY(exchange(port, "GET /v1/class?code=" + code.toUtf8() + " HTTP/1.1\r\n\r\n").startsWith("HTTP/1.1 404"));
