@@ -1,5 +1,7 @@
 #include "webview.h"
 
+#include "pagestyle.h"
+
 #include "browserpage.h"
 #include "preferences.h"
 #include "readaloud.h"
@@ -25,14 +27,12 @@ QString WebView::crashedPage(const QUrl &url, bool outOfMemory)
         : tr("Something went wrong while showing this page. The rest of the browser is fine.");
     return QStringLiteral(
                "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"color-scheme\" "
-               "content=\"light dark\"><title>%1</title><style>body{font:16px/1.5 system-ui,sans-serif;"
-               "display:grid;place-items:center;min-height:90vh;margin:0;text-align:center}main{max-width:32rem;"
-               "padding:2rem}a.button{display:inline-block;margin-top:1rem;padding:.5rem 1.4rem;border-radius:999px;"
-               "background:#3166e0;color:#fff;text-decoration:none}</style></head><body><main>"
-               "<div style=\"font-size:3rem\">%2</div><h1>%1</h1><p>%3</p><a class=\"button\" href=\"%4\">%5</a>"
+               "content=\"light dark\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+               "<title>%1</title><style>%5</style></head><body><main class=\"message\">"
+               "<h1>%1</h1><p>%2</p><div class=\"actions\"><a class=\"button\" href=\"%3\">%4</a></div>"
                "</main></body></html>")
-        .arg(title.toHtmlEscaped(), outOfMemory ? QStringLiteral("🧠") : QStringLiteral("💥"), text.toHtmlEscaped(),
-             url.toString(QUrl::FullyEncoded).toHtmlEscaped(), tr("Reload").toHtmlEscaped());
+        .arg(title.toHtmlEscaped(), text.toHtmlEscaped(), url.toString(QUrl::FullyEncoded).toHtmlEscaped(),
+             tr("Reload").toHtmlEscaped(), PageStyle::css());
 }
 
 void WebView::contextMenuEvent(QContextMenuEvent *event)

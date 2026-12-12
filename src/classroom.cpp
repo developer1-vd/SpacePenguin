@@ -1,5 +1,7 @@
 #include "classroom.h"
 
+#include "pagestyle.h"
+
 #include "preferences.h"
 #include "roles.h"
 
@@ -1041,27 +1043,22 @@ QUrl Classroom::unwrap(const QUrl &url)
 QString Classroom::blockedPage(const QUrl &url, const QString &site, const QString &reason, const QString &className)
 {
     Q_UNUSED(url);
-    const QString style = QStringLiteral(
-        "body{font:16px/1.5 system-ui,sans-serif;display:grid;place-items:center;min-height:90vh;margin:0;"
-        "color:#3b3f4a;background:#f6f7fb}main{max-width:34rem;padding:2rem;text-align:center}"
-        "h1{font-size:1.5rem;margin:.5rem 0}.reason{background:#fff;border-radius:12px;padding:1rem 1.25rem;"
-        "margin:1rem 0;box-shadow:0 1px 3px #0002;text-align:left}.reason b{display:block;font-size:.8rem;"
-        "opacity:.7;margin-bottom:.25rem}textarea{width:100%;box-sizing:border-box;min-height:4.5rem;"
-        "font:inherit;border-radius:10px;border:1px solid #c9cdd6;padding:.6rem}button{margin-top:.6rem;"
-        "font:inherit;padding:.5rem 1.2rem;border:0;border-radius:999px;background:#3166e0;color:#fff;"
-        "cursor:pointer}p{opacity:.85;margin:.25rem 0}@media (prefers-color-scheme: dark){body{color:#d6d9e0;"
-        "background:#15171d}.reason{background:#22252d}textarea{background:#22252d;color:inherit;"
-        "border-color:#3a3e48}}");
+    const QString style = PageStyle::css()
+        + QStringLiteral(".reason{padding:12px 16px;margin:16px 0}.reason b{display:block;font-size:13px;"
+                         "font-weight:500;color:var(--muted);margin-bottom:4px}"
+                         "form{margin-top:24px}textarea{width:100%}form button{margin-top:8px}");
     const QString reasonBlock = reason.trimmed().isEmpty()
         ? QString()
-        : QStringLiteral("<div class=\"reason\"><b>%1</b>%2</div>")
+        : QStringLiteral("<div class=\"reason surface\"><b>%1</b>%2</div>")
               .arg(tr("Your teacher says").toHtmlEscaped(), reason.toHtmlEscaped());
     return QStringLiteral(
                "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">"
-               "<meta name=\"color-scheme\" content=\"light dark\"><title>%1</title><style>%2</style></head>"
-               "<body><main><div style=\"font-size:3rem\">🏫</div><h1>%3</h1><p>%4</p>%5"
+               "<meta name=\"color-scheme\" content=\"light dark\">"
+               "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+               "<title>%1</title><style>%2</style></head>"
+               "<body><main class=\"message\"><h1>%3</h1><p>%4</p>%5"
                "<form action=\"sp://classroom/ask\" method=\"get\"><input type=\"hidden\" name=\"site\" value=\"%6\">"
-               "<textarea name=\"note\" maxlength=\"300\" placeholder=\"%7\"></textarea>"
+               "<label for=\"note\">%7</label><textarea id=\"note\" name=\"note\" maxlength=\"300\"></textarea>"
                "<button type=\"submit\">%8</button></form></main></body></html>")
         .arg(tr("Blocked by your class").toHtmlEscaped(), style,
              tr("%1 is blocked in class").arg(site).toHtmlEscaped(),
@@ -1080,11 +1077,10 @@ QString Classroom::askedPage(const QString &site, bool sent)
         : tr("Their computer did not answer. Try again in a moment, or ask them in person.");
     return QStringLiteral(
                "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"color-scheme\" "
-               "content=\"light dark\"><title>%1</title><style>body{font:16px/1.5 system-ui,sans-serif;"
-               "display:grid;place-items:center;min-height:90vh;margin:0;text-align:center}main{max-width:32rem;"
-               "padding:2rem}</style></head><body><main><div style=\"font-size:3rem\">%2</div><h1>%1</h1><p>%3</p>"
+               "content=\"light dark\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+               "<title>%1</title><style>%3</style></head><body><main class=\"message\"><h1>%1</h1><p>%2</p>"
                "</main></body></html>")
-        .arg(title.toHtmlEscaped(), sent ? QStringLiteral("✉️") : QStringLiteral("📡"), text.toHtmlEscaped());
+        .arg(title.toHtmlEscaped(), text.toHtmlEscaped(), PageStyle::css());
 }
 
 Classroom::Parse Classroom::parseHttp(const QByteArray &data, QByteArray *method, QByteArray *target, QByteArray *body,

@@ -6,73 +6,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SpacePenguin Store</title>
 <style>
-  :root {
-    --bg: #f6f7f9; --card: #ffffff; --card-hover: #eef0f4; --text: #1b1e25; --muted: #5f6675;
-    --line: #e1e4ea; --accent: #2f5fe0; --on-accent: #ffffff; --chip: #eceff4;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not(.light) {
-      --bg: #121317; --card: #1b1d23; --card-hover: #23262d; --text: #e9ebf1; --muted: #9aa1b1;
-      --line: #2a2d35; --accent: #82a0ff; --on-accent: #10142a; --chip: #23262d;
-    }
-  }
-  :root.dark {
-    color-scheme: dark;
-    --bg: #121317; --card: #1b1d23; --card-hover: #23262d; --text: #e9ebf1; --muted: #9aa1b1;
-    --line: #2a2d35; --accent: #82a0ff; --on-accent: #10142a; --chip: #23262d;
-  }
-  :root.light { color-scheme: light; }
-  /*SP_ACCENT*/
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text);
-         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 64rem; margin: 0 auto; padding: 2.5rem 1.5rem 3rem; }
-  header { display: flex; align-items: center; gap: .75rem; }
-  header svg { width: 44px; height: 44px; }
-  h1 { font-size: 1.6rem; margin: 0; letter-spacing: -.02em; }
-  .lede { color: var(--muted); margin: .4rem 0 1.5rem; }
-  nav { display: flex; gap: .4rem; border-bottom: 1px solid var(--line); margin-bottom: 1.25rem; }
-  nav button { border: 0; background: none; color: var(--muted); font: 600 .95rem system-ui, sans-serif;
-               padding: .6rem .9rem; border-bottom: 2px solid transparent; cursor: pointer; }
+  /*SP_BASE*/
+  .page { max-width: 64rem; }
+  .page-header .logo { width: 28px; height: 28px; }
+  nav { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+  nav button { height: auto; border: 0; border-radius: 0; background: none; color: var(--muted);
+               font-weight: 500; padding: 8px 12px; border-bottom: 2px solid transparent; }
+  nav button:hover { opacity: 1; color: var(--text); }
   nav button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); }
-  form { display: flex; gap: .5rem; margin-bottom: .75rem; }
-  input { flex: 1; min-width: 0; font: inherit; color: inherit; background: var(--card);
-          border: 1px solid var(--line); border-radius: 999px; padding: .6rem 1rem; outline: none; }
-  input:focus { border-color: var(--accent); }
-  .button { border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent);
-            font: 600 .9rem system-ui, sans-serif; border-radius: 999px; padding: .5rem 1rem;
-            cursor: pointer; text-decoration: none; white-space: nowrap; display: inline-block; }
-  .button.ghost { background: transparent; color: var(--text); border-color: var(--line); }
+  form { display: flex; gap: 8px; margin-bottom: 12px; }
+  form input { flex: 1; min-width: 0; }
   .button[disabled] { opacity: .55; cursor: default; }
-  .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1.25rem; }
-  .chips button { border: 1px solid var(--line); background: var(--card); color: var(--muted);
-                  border-radius: 999px; padding: .3rem .8rem; font: inherit; font-size: .85rem; cursor: pointer; }
+  .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 16px; }
+  .chips button { height: 28px; padding: 0 10px; font-size: 13px; font-weight: 400;
+                  background: var(--surface); color: var(--muted); border-color: var(--line); }
+  .chips button:hover { opacity: 1; background: var(--hover); color: var(--text); }
   .chips button[aria-pressed="true"] { color: var(--text); border-color: var(--accent); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr)); gap: .75rem; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.1rem;
-          display: flex; flex-direction: column; gap: .4rem; min-width: 0; }
-  .card h3 { margin: 0; font-size: 1rem; overflow-wrap: anywhere; }
-  .meta { color: var(--muted); font-size: .8rem; }
-  .desc { color: var(--muted); font-size: .9rem; margin: 0; flex: 1; overflow-wrap: anywhere;
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr)); gap: 12px; }
+  .card { padding: 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .card h3 { margin: 0; font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+  .meta { color: var(--muted); font-size: 13px; }
+  .desc { color: var(--muted); font-size: 14px; margin: 0; flex: 1; overflow-wrap: anywhere;
           display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-  .row { display: flex; gap: .5rem; align-items: center; margin-top: .3rem; }
-  .badge { font-size: .72rem; font-weight: 600; border-radius: 999px; padding: .1rem .55rem;
+  .row { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
+  .badge { font-size: 12px; font-weight: 500; border-radius: 4px; padding: 1px 6px;
            background: var(--chip); color: var(--muted); }
-  .status { color: var(--muted); padding: 1.5rem 0; text-align: center; }
-  .note { color: var(--muted); font-size: .85rem; margin-top: 2rem; }
-  .preview { height: 64px; border-radius: 10px; border: 1px solid var(--line); overflow: hidden;
+  .status { color: var(--muted); padding: 24px 0; text-align: center; }
+  .preview { height: 64px; border-radius: 6px; border: 1px solid var(--line); overflow: hidden;
              display: grid; grid-template-rows: 22px 1fr; }
   .preview .strip { display: flex; align-items: center; gap: 6px; padding: 0 8px; }
-  .preview .tab { height: 12px; width: 46px; border-radius: 6px; background: rgba(255,255,255,.75); }
-  .preview .page { display: flex; align-items: center; justify-content: center; }
-  .preview .pill { height: 14px; width: 72px; border-radius: 7px; }
-  [hidden] { display: none !important; }
+  .preview .tab { height: 12px; width: 46px; border-radius: 3px; background: rgba(255,255,255,.75); }
+  .preview .preview-page { display: flex; align-items: center; justify-content: center; }
+  .preview .bar { height: 14px; width: 72px; border-radius: 3px; }
+  /*SP_ACCENT*/
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <svg viewBox="0 0 100 100" aria-hidden="true">
+<main class="page">
+  <header class="page-header">
+    <svg class="logo" viewBox="0 0 100 100" aria-hidden="true">
         <clipPath id="sp-globe"><circle cx="50" cy="72" r="20"/></clipPath>
         <g transform="translate(50 50) scale(.92) translate(-50 -53.25)">
           <path d="M25.5 54V35a24.5 24.5 0 0 1 49 0v19" fill="none" stroke="#ff7a1a" stroke-width="7"/>
@@ -149,7 +121,7 @@
     var grid = document.getElementById("results");
     grid.textContent = "";
     results.filter(function (r) { return !source || r.source === source; }).forEach(function (r) {
-      var card = el("article", { "class": "card" });
+      var card = el("article", { "class": "card surface" });
       card.appendChild(el("h3", {}, r.name));
       var meta = el("div", { "class": "meta" });
       meta.appendChild(el("span", { "class": "badge" }, r.source));
@@ -162,7 +134,7 @@
       if (added) { add.removeAttribute("href"); add.setAttribute("disabled", ""); }
       else add.addEventListener("click", watchInstalled);
       row.appendChild(add);
-      row.appendChild(el("a", { "class": "button ghost", href: r.page }, "Details"));
+      row.appendChild(el("a", { "class": "button secondary", href: r.page }, "Details"));
       card.appendChild(row);
       grid.appendChild(card);
     });
@@ -226,15 +198,15 @@
     list.textContent = "";
     themes.forEach(function (t) {
       var accent = dark ? t.dark : t.light;
-      var card = el("article", { "class": "card" });
+      var card = el("article", { "class": "card surface" });
       var preview = el("div", { "class": "preview" });
       var strip = el("div", { "class": "strip" });
       strip.style.background = "color-mix(in srgb, " + accent + " " + (t.id === "midnight" ? 30 : 16) + "%, var(--card-hover))";
       strip.appendChild(el("span", { "class": "tab" }));
       strip.appendChild(el("span", { "class": "tab" }));
-      var body = el("div", { "class": "page" });
+      var body = el("div", { "class": "preview-page" });
       body.style.background = "var(--card)";
-      var pill = el("span", { "class": "pill" });
+      var pill = el("span", { "class": "bar" });
       pill.style.background = accent;
       body.appendChild(pill);
       preview.appendChild(strip);
@@ -242,7 +214,7 @@
       card.appendChild(preview);
       card.appendChild(el("h3", {}, t.name));
       var row = el("div", { "class": "row" });
-      var use = el("button", { "class": t.current ? "button ghost" : "button" }, t.current ? "In use" : "Use theme");
+      var use = el("button", { "class": t.current ? "button secondary" : "button" }, t.current ? "In use" : "Use theme");
       if (t.current) use.setAttribute("disabled", "");
       use.addEventListener("click", function () {
         fetch("/api/theme?id=" + encodeURIComponent(t.id)).then(function () { location.reload(); });

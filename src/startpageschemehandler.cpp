@@ -4,6 +4,7 @@
 
 #include "preferences.h"
 #include "shortcuts.h"
+#include "pagestyle.h"
 #include "theme.h"
 
 #include <QBuffer>
@@ -106,6 +107,7 @@ void StartPageSchemeHandler::requestStarted(QWebEngineUrlRequestJob *job)
                                      : QByteArrayLiteral("<html lang=\"en\" class=\"light\">"));
     }
 
+    page.replace(QByteArrayLiteral("/*SP_BASE*/"), PageStyle::cssBytes());
     page.replace(QByteArrayLiteral("/*SP_ACCENT*/"), Theme::accentCss());
 
     // One buffer per request: concurrent loads must not share a read position.

@@ -105,6 +105,7 @@ qt_add_executable(spacepenguin
     src/main.cpp
     src/aboutpages.cpp
     src/aboutpages.h
+    src/pagestyle.h
     src/browserwindow.cpp
     src/browserwindow.h
     src/chromeextensions.cpp

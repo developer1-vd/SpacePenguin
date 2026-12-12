@@ -1,5 +1,7 @@
 #include "roles.h"
 
+#include "pagestyle.h"
+
 #include <QCoreApplication>
 #include <QLocale>
 
@@ -105,20 +107,18 @@ QString blockedPage(const QUrl &url)
     host = host.toHtmlEscaped();
     return QStringLiteral(
                "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">"
-               "<meta name=\"color-scheme\" content=\"light dark\"><title>%1</title><style>"
-               "body{font:16px/1.5 system-ui,sans-serif;display:grid;place-items:center;"
-               "min-height:90vh;margin:0;text-align:center;color:#3b3f4a}"
-               "@media (prefers-color-scheme: dark){body{color:#d6d9e0;background:#15171d}}"
-               "h1{font-size:1.6rem;margin:.5rem 0}p{margin:.25rem 0;opacity:.8}"
-               ".icon{font-size:3rem}</style></head><body><main>"
-               "<div class=\"icon\">🎯</div><h1>%2</h1><p>%3</p><p>%4</p></main></body></html>")
+               "<meta name=\"color-scheme\" content=\"light dark\">"
+               "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+               "<title>%1</title><style>%5</style></head><body><main class=\"message\">"
+               "<h1>%2</h1><p>%3</p><p class=\"note\">%4</p></main></body></html>")
         .arg(QCoreApplication::translate("Roles", "Focus mode").toHtmlEscaped(),
              QCoreApplication::translate("Roles", "%1 can wait").arg(host),
              QCoreApplication::translate("Roles", "Focus mode is keeping this site away for now.")
                  .toHtmlEscaped(),
              QCoreApplication::translate("Roles", "Turn it off from the menu (Focus Mode) when "
                                                   "you are done.")
-                 .toHtmlEscaped());
+                 .toHtmlEscaped(),
+             PageStyle::css());
 }
 
 QString citation(const QString &title, const QUrl &url, const QDate &accessed)

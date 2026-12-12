@@ -1,6 +1,7 @@
 #include "loginspage.h"
 
 #include "logins.h"
+#include "pagestyle.h"
 #include "theme.h"
 
 #include <QBuffer>
@@ -56,6 +57,7 @@ void handle(QWebEngineUrlRequestJob *job, LoginStore *logins, const QByteArray &
                          Theme::isDark() ? QByteArrayLiteral("<html lang=\"en\" class=\"dark\">")
                                          : QByteArrayLiteral("<html lang=\"en\" class=\"light\">"));
         }
+        page.replace(QByteArrayLiteral("/*SP_BASE*/"), PageStyle::cssBytes());
         page.replace(QByteArrayLiteral("/*SP_ACCENT*/"), Theme::accentCss());
         reply(job, QByteArrayLiteral("text/html; charset=utf-8"), page);
         return;

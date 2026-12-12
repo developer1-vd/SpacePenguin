@@ -1,5 +1,7 @@
 #include "aboutpages.h"
 
+#include "pagestyle.h"
+
 #include <QCoreApplication>
 #include <QStringList>
 #include <QtGlobal>
@@ -370,57 +372,9 @@ QString AboutPages::renderUnknown(const QString &id)
 
 QString AboutPages::htmlShell(const QString &pageTitle, const QString &bodyHtml)
 {
-    return QStringLiteral(
-               "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\">"
-               "<meta name=\"color-scheme\" content=\"light dark\">"
-               "<title>%1 — SpacePenguin</title>"
-               "<style>"
-               ":root{--bg:#f4f6fb;--card:#fff;--text:#1b1e25;--muted:#5f6675;"
-               "--line:rgba(27,30,37,.1);--accent:#2f5fe8;--chip:rgba(27,30,37,.06)}"
-               "@media (prefers-color-scheme: dark){:root{--bg:#15171d;--card:#22252d;"
-               "--text:#e9ebf1;--muted:#9aa1b1;--line:rgba(233,235,241,.1);--accent:#82a0ff;"
-               "--chip:rgba(233,235,241,.08)}}"
-               // The browser's own theme, when it is not following the system.
-               ":root.light{color-scheme:light;--bg:#f4f6fb;--card:#fff;--text:#1b1e25;"
-               "--muted:#5f6675;--line:rgba(27,30,37,.1);--accent:#2f5fe8;--chip:rgba(27,30,37,.06)}"
-               ":root.dark{color-scheme:dark;--bg:#15171d;--card:#22252d;--text:#e9ebf1;"
-               "--muted:#9aa1b1;--line:rgba(233,235,241,.1);--accent:#82a0ff;"
-               "--chip:rgba(233,235,241,.08)}"
-               "*{box-sizing:border-box}"
-               "body{margin:0;min-height:100vh;padding:3.5rem 1.5rem;"
-               "font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;"
-               "background:var(--bg);color:var(--text)}"
-               "header{max-width:52rem;margin:0 auto 1.25rem;display:flex;align-items:center;"
-               "gap:.6rem;color:var(--muted);font-weight:600;letter-spacing:.02em}"
-               "header svg{width:28px;height:28px}"
-               "main{max-width:52rem;margin:0 auto;background:var(--card);border:1px solid var(--line);"
-               "border-radius:18px;padding:2.25rem 2.5rem}"
-               "h1{font-size:1.9rem;margin:0 0 1rem;letter-spacing:-.02em}"
-               "h2{font-size:1.05rem;margin:2rem 0 .5rem}"
-               "p{margin:0 0 1rem}"
-               ".lead{color:var(--muted);font-size:1.05rem}"
-               ".hint{color:var(--muted);font-size:.9rem;margin-top:2rem}"
-               ".empty{color:var(--muted);padding:1.5rem;border:1px dashed var(--line);"
-               "border-radius:12px;text-align:center}"
-               "a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}"
-               "code,kbd{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.88em;"
-               "background:var(--chip);padding:.1em .4em;border-radius:6px}"
-               "kbd{border:1px solid var(--line);border-bottom-width:2px}"
-               "blockquote{margin:0 0 1rem;padding:.25rem 1rem;border-left:3px solid var(--accent);"
-               "color:var(--muted)}"
-               "table{border-collapse:collapse;width:100%}"
-               "th,td{text-align:left;padding:.55rem .75rem;border-bottom:1px solid var(--line);"
-               "vertical-align:top}"
-               "thead th{color:var(--muted);font-size:.8rem;text-transform:uppercase;"
-               "letter-spacing:.06em}"
-               "table.facts th{width:10rem;color:var(--muted);font-weight:600}"
-               "td.tag{white-space:nowrap;color:var(--muted);font-size:.8rem}"
-               "table.entries .url{color:var(--muted);font-size:.8rem;word-break:break-all}"
-               "table.entries .detail{white-space:nowrap;color:var(--muted);font-size:.85rem}"
-               "pre.art{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;line-height:1.15;"
-               "background:var(--chip);padding:1rem 1.25rem;border-radius:12px;overflow-x:auto}"
-               "</style></head><body>"
-               "<header><svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><clipPath id=\"g\">"
+    // The logo goes beside the page's own heading, its first <h1>.
+    static const QString logo = QStringLiteral(
+        "<svg class=\"logo\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><clipPath id=\"g\">"
                "<circle cx=\"50\" cy=\"72\" r=\"20\"/></clipPath>"
                "<g transform=\"translate(50 50) scale(.92) translate(-50 -53.25)\">"
                "<path d=\"M25.5 54V35a24.5 24.5 0 0 1 49 0v19\" fill=\"none\" stroke=\"#ff7a1a\" stroke-width=\"7\"/>"
@@ -431,10 +385,35 @@ QString AboutPages::htmlShell(const QString &pageTitle, const QString &bodyHtml)
                "<path d=\"M47 38.5h6l-3 4z\" fill=\"#ffb21f\" stroke=\"#ffb21f\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>"
                "<circle cx=\"50\" cy=\"72\" r=\"20\" fill=\"#6a4fe0\"/>"
                "<path d=\"M33 64c4-3 10-3 13 0 2 3-1 5-1 8 0 4 4 6 3 10-1 5-6 7-9 5-3-2-2-7-5-10-3-3-6-6-5-9 1-2 2-3 4-4zM56 61c5-1 11 1 13 5 1 3-1 5-4 5-3 1-3 4-2 7 2 4 1 8-3 10-4 1-5-3-6-7-1-5-4-8-4-13 0-4 2-6 6-7z\" fill=\"#2fb7a3\" clip-path=\"url(#g)\"/>"
-               "</g></svg>"
-               "SpacePenguin</header>"
-               "<main>%2</main></body></html>")
-        .arg(escape(pageTitle), bodyHtml);
+               "</g></svg>");
+    QString body = bodyHtml;
+    const qsizetype heading = body.indexOf(QLatin1String("<h1>"));
+    const qsizetype headingEnd = body.indexOf(QLatin1String("</h1>"));
+    if (heading >= 0 && headingEnd > heading) {
+        body.insert(headingEnd + 5, QLatin1String("</div>"));
+        body.insert(heading, QStringLiteral("<div class=\"page-header\">") + logo);
+    }
+    return QStringLiteral(
+               "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\">"
+               "<meta name=\"color-scheme\" content=\"light dark\">"
+               "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+               "<title>%1 — SpacePenguin</title><style>%3"
+               // What only about: pages have: their tables, lists and the ASCII art.
+               ".page-header{margin-bottom:16px}"
+               ".lead{color:var(--muted);margin:0 0 24px;max-width:44rem}"
+               ".hint{color:var(--muted);font-size:14px;margin-top:24px}"
+               ".empty{background:var(--surface);border:1px solid var(--line);border-radius:8px}"
+               "main table{background:var(--surface);border:1px solid var(--line);border-radius:8px;"
+               "border-collapse:separate;border-spacing:0;overflow:hidden}"
+               "blockquote{margin:0 0 12px;padding:4px 12px;border-left:2px solid var(--line);color:var(--muted)}"
+               "table.facts th{width:10rem;color:var(--muted);font-weight:500}"
+               "td.tag{white-space:nowrap;color:var(--muted);font-size:13px}"
+               "table.entries .url{color:var(--muted);font-size:13px;word-break:break-all}"
+               "table.entries .detail{white-space:nowrap;color:var(--muted);font-size:13px}"
+               "pre.art{line-height:1.15}"
+               "/*SP_ACCENT*/</style></head><body>"
+               "<main class=\"page\">%2</main></body></html>")
+        .arg(escape(pageTitle), body, PageStyle::css());
 }
 
 }
