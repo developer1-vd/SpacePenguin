@@ -3217,6 +3217,7 @@ void BrowserWindow::loadAboutPage(WebView *view, const QString &id)
                                      : QStringLiteral("<html lang=\"en\" class=\"light\">"));
     }
 
+    html.replace(QStringLiteral("/*SP_ACCENT*/"), QString::fromUtf8(Theme::accentCss()));
     view->page()->setContent(html.toUtf8(), QStringLiteral("text/html;charset=UTF-8"),
                              QUrl(normalized));
 

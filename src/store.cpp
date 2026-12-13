@@ -1,6 +1,7 @@
 #include "store.h"
 
 #include "preferences.h"
+#include "pagestyle.h"
 #include "theme.h"
 #include "userextensions.h"
 
@@ -193,6 +194,7 @@ void Store::handle(QWebEngineUrlRequestJob *job)
                      Theme::isDark() ? QByteArrayLiteral("<html lang=\"en\" class=\"dark\">")
                                      : QByteArrayLiteral("<html lang=\"en\" class=\"light\">"));
     }
+    page.replace(QByteArrayLiteral("/*SP_BASE*/"), PageStyle::cssBytes());
     page.replace(QByteArrayLiteral("/*SP_ACCENT*/"), Theme::accentCss());
     reply(job, QByteArrayLiteral("text/html; charset=utf-8"), page);
 }

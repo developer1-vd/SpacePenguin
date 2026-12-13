@@ -7,6 +7,10 @@ follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- SpacePenguin's own pages share one plain design: about: pages, the new-tab page, about:logins, the store, and the pages shown when a site is blocked, needs HTTPS or crashes. They use the same colours (and your chosen accent), one system font, 6–8px corners and labelled fields, in light and dark; pill-shaped buttons, oversized corners and the floating card around about: pages are gone. The website follows the same colours, with new screenshots.
+
 ## [1.0.0-rc.8] - 2026-11-27
 
 ### Security
