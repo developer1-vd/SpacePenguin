@@ -7,6 +7,10 @@ follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-21
+
+The first stable release. It is 1.0.0-rc.8 with the change below; the release candidates list everything that came before.
+
 ### Changed
 
 - SpacePenguin's own pages share one plain design: about: pages, the new-tab page, about:logins, the store, and the pages shown when a site is blocked, needs HTTPS or crashes. They use the same colours (and your chosen accent), one system font, 6–8px corners and labelled fields, in light and dark; pill-shaped buttons, oversized corners and the floating card around about: pages are gone. The website follows the same colours, with new screenshots.
@@ -149,7 +153,8 @@ their store, sites installed as apps, saved logins (about:logins), crash
 recovery, roles for developers, gamers, students, workers and teachers, and
 packages for Windows, macOS, Linux, the BSDs, Chromebooks, Android and iPhone.
 
-[Unreleased]: https://github.com/developer1-vd/SpacePenguin/compare/v1.0.0-rc.8...HEAD
+[Unreleased]: https://github.com/developer1-vd/SpacePenguin/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/developer1-vd/SpacePenguin/compare/v1.0.0-rc.8...v1.0.0
 [1.0.0-rc.8]: https://github.com/developer1-vd/SpacePenguin/compare/v1.0.0-rc.7...v1.0.0-rc.8
 [1.0.0-rc.7]: https://github.com/developer1-vd/SpacePenguin/compare/v1.0.0-rc.6...v1.0.0-rc.7
 [1.0.0-rc.6]: https://github.com/developer1-vd/SpacePenguin/compare/v1.0.0-rc.5...v1.0.0-rc.6
