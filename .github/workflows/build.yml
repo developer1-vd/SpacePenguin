@@ -542,6 +542,9 @@ jobs:
           GH_REPO: ${{ github.repository }}
           TAG: ${{ needs.release.outputs.tag }}
         run: |
+          # A fresh package list first: the runner image's can point at files the
+          # mirror no longer has (rc.8's run failed with 404s on two of them).
+          sudo apt-get update -q >/dev/null
           sudo apt-get install -y -q --no-install-recommends flatpak ostree >/dev/null
           export GNUPGHOME="$(mktemp -d)"
           # The secret is the whole private key file. read-key.py undoes what pastes do to
