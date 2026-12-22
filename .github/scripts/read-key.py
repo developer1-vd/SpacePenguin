@@ -89,6 +89,10 @@ def main():
             decoded = ""
         if BEGIN in decoded:
             secret = decoded  # saved base64-encoded; that works too
+        elif "BEGIN PGP" not in secret and "END PGP" not in secret and re.fullmatch(r"[A-Za-z0-9+/=\s]{100,}", secret):
+            # Only the key's text, its BEGIN and END lines left out of the paste: put them back.
+            # gpg still checks it, so text that isn't the key is refused there.
+            secret = f"{BEGIN}\n\n{secret}\n{END}"
         elif "BEGIN PGP PUBLIC KEY BLOCK" in secret:
             fail(f"{NAME} holds the public key; it needs the private key ({SOURCE}).")
         elif "BEGIN PGP SIGNATURE" in secret or "revocation" in secret.lower():
