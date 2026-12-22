@@ -7,6 +7,10 @@ follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- Android: the app ID is now `io.github.developer1_vd.spacepenguin` (it was `org.spacepenguin.browser`, under a domain the project does not own). Android treats it as a new app: it installs beside 1.0.0 instead of updating it. Uninstall the old one; its bookmarks and settings do not carry over.
+
 ## [1.0.0] - 2026-12-21
 
 The first stable release. It is 1.0.0-rc.8 with the change below; the release candidates list everything that came before.
