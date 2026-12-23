@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!-- Based on Qt 6.8's template; androiddeployqt fills in the %%INSERT%% parts. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="org.spacepenguin.browser"
+    package="io.github.developer1_vd.spacepenguin"
     android:installLocation="auto"
     android:versionCode="-- %%INSERT_VERSION_CODE%% --"
     android:versionName="-- %%INSERT_VERSION_NAME%% --">
