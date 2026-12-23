@@ -5,8 +5,8 @@
 # Written by tools/update-package-manifests.sh in developer1-vd/SpacePenguin;
 # copied here for each release.
 cask "spacepenguin" do
-  version "1.0.0-rc.7"
-  sha256 "cc07a8b057d2b78763154d4142557caf7aa68b68e9674c9bbc30e8005cf044d5"
+  version "1.0.0"
+  sha256 "6ff39ea6a3022fcd781e7c531deaf5954a5cd8dca10093e0ffded8c6d74e69c6"
 
   url "https://github.com/developer1-vd/SpacePenguin/releases/download/v#{version}/SpacePenguin-#{version}-macos.dmg"
   name "SpacePenguin"
@@ -30,7 +30,7 @@ cask "spacepenguin" do
     end
   end
 
-  depends_on macos: :monterey
+  depends_on macos: :ventura
 
   app "SpacePenguin.app"
 
